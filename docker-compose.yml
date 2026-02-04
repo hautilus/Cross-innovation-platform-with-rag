@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # === 后端服务 ===
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: rag_backend
+    ports:
+      - "8000:8000"  # 映射端口：电脑8000 -> 容器8000
+    volumes:
+      - ./literature.db:/app/literature.db  # 数据持久化：把数据库挂载出来
+      - ./.env:/app/.env                    # 挂载密钥文件
+    networks:
+      - rag_net
+
+  # === 前端服务 ===
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: rag_frontend
+    ports:
+      - "8501:8501"  # 映射端口：电脑8501 -> 容器8501
+    volumes:
+      - ./.streamlit:/app/.streamlit        # 挂载 Streamlit 配置
+    environment:
+      # 关键魔法：告诉前端，后端在 'http://backend:8000'
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend      # 等后端启动了再启动前端
+    networks:
+      - rag_net
+
+# 定义专用网络
+networks:
+  rag_net:
+    driver: bridge

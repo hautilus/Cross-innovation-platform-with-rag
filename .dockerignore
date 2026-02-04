@@ -1,0 +1,27 @@
+# 忽略虚拟环境 (重中之重！)
+venv/
+.venv/
+env/
+
+# 忽略 git 版本控制文件
+.git/
+.gitignore
+
+# 忽略缓存文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 忽略本地生成的数据/数据库 (可选，看你是否需要打包进镜像)
+# 既然我们用了挂载 (volumes)，通常不需要把本地数据库打包进去
+literature.db
+output/
+
+# 忽略 IDE 配置
+.idea/
+.vscode/
+
+# 忽略 Docker 配置自身
+docker-compose.yml
+Dockerfile.*
